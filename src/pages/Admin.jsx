@@ -17,6 +17,7 @@ import AdminPortfolioManage from '../components/AdminPortfolioManage';
 import AdminCommissionPanel from '../components/AdminCommissionPanel';
 import TweetEmbedPreview from '../components/TweetEmbedPreview';
 import { normalizeTweetUrl } from '../lib/featuredTweet';
+import useLockBodyScroll from '../hooks/useLockBodyScroll';
 import '../styles/admin.css';
 
 const NAV_ITEMS = [
@@ -95,14 +96,7 @@ export default function Admin() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!mobileNavOpen) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [mobileNavOpen]);
+  useLockBodyScroll(mobileNavOpen);
 
   const loadDashboard = useCallback(async () => {
     setLoading(true);

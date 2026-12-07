@@ -59,6 +59,16 @@ body {
   flex-direction: column;
 }
 
+html.scroll-locked {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.scroll-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 main {
   flex: 1;
 }

@@ -260,7 +260,7 @@
   max-width: 1480px;
   margin: 0 auto;
   padding: 5.5rem 1.75rem 2.25rem;
-  animation: fadeInUp 0.8s ease-out 0.2s both;
+  animation: fadeIn 0.8s ease-out 0.2s both;
 }
 
 .admin-mobile-nav-toggle,
@@ -1177,25 +1177,61 @@
 }
 
 @media (max-width: 768px) {
+  .admin-page-wrap {
+    width: 100%;
+  }
+
   .admin-corner-logo {
     top: 1rem;
     left: 1rem;
   }
 
   .admin-intro {
+    width: 100%;
+    max-width: none;
     padding: 4.5rem 1rem 1.5rem;
+    box-sizing: border-box;
   }
 
   .admin-shell {
-    grid-template-columns: 1fr;
+    display: block;
+    width: 100%;
+    max-width: none;
     padding: 4.5rem 1rem 1.5rem;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .admin-main {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .admin-home-card,
+  .admin-panel-card,
+  .admin-shell .brand-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .admin-shell .admin-brand-card.brand-card {
+    flex-direction: column;
+  }
+
+  .admin-shell .admin-brand-card .brand-image {
+    display: none;
+  }
+
+  .admin-shell .admin-brand-content {
+    width: 100%;
+    padding: 1.35rem 1.1rem 1.5rem;
   }
 
   .admin-mobile-nav-toggle {
     position: fixed;
     top: 1rem;
     right: 1rem;
-    z-index: 10000;
+    z-index: 10003;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1234,10 +1270,17 @@
   .admin-sidebar-backdrop {
     display: block;
     position: fixed;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
     z-index: 9997;
     border: none;
+    padding: 0;
     background: rgba(10, 12, 28, 0.4);
+    touch-action: none;
   }
 
   .admin-sidebar {
@@ -1246,10 +1289,11 @@
     right: 0;
     left: auto;
     bottom: 0;
-    z-index: 9998;
+    z-index: 10002;
     width: min(78vw, 260px);
     height: 100vh;
-    max-height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
     margin: 0;
     padding: 1.25rem 1rem 1.5rem;
     border: none;

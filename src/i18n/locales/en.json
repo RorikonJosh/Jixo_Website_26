@@ -4,7 +4,8 @@
     "artworks": "Artworks",
     "request": "Request",
     "commissions": "Commissions",
-    "contact": "Contact"
+    "contact": "Contact",
+    "menu": "Menu"
   },
   "home": {
     "greetingStart": "Hi! I'm ",

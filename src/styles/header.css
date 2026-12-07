@@ -368,30 +368,76 @@ body.commissions-active.theme-r18 .check-mark {
 /* ============================
    Responsive — Mobile
    ============================ */
+.nav-drawer-title,
+.nav-lang-list {
+  display: none;
+}
+
 @media (max-width: 768px) {
+  .nav-backdrop {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 9998;
+    border: none;
+    padding: 0;
+    background: rgba(10, 12, 28, 0.4);
+    touch-action: none;
+  }
+
   .nav-buttons {
     position: fixed;
-    top: 80px;
-    right: -100%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    z-index: 10002;
+    display: flex;
     flex-direction: column;
-    background-color: white;
-    width: 250px;
-    height: calc(100vh - 80px);
-    padding: 2rem 1rem;
-    transition: top 0.35s ease, right 0.3s ease, background-color 1.6s ease;
+    align-items: stretch;
+    gap: 0;
+    width: min(78vw, 260px);
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 1.25rem 1rem 1.5rem;
+    background: #fff;
+    border-radius: 0;
     box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
-    gap: 1rem;
-    z-index: 9998;
+    transform: translateX(105%);
+    visibility: hidden;
+    pointer-events: none;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    transition: transform 0.28s ease, visibility 0.28s ease, background-color 1.6s ease;
   }
 
   .nav-buttons.active {
-    right: 0;
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .header.scrolled .nav-buttons {
-    top: 60px;
-    height: calc(100vh - 60px);
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .nav-drawer-title {
+    display: block;
+    margin: 0 2rem 0.35rem 0;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid #f0f0f0;
+    color: #1a1a4d;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: left;
   }
 
   body.commissions-active.theme-general .nav-buttons {
@@ -402,27 +448,84 @@ body.commissions-active.theme-r18 .check-mark {
     background-color: rgba(32, 18, 28, 0.98);
   }
 
-  body.commissions-active.theme-r18 .nav-buttons .nav-btn {
+  body.commissions-active.theme-r18 .nav-drawer-title {
+    color: #f0dce4;
     border-bottom-color: rgba(74, 40, 64, 0.4);
   }
 
+  body.commissions-active.theme-r18 .nav-buttons .nav-btn {
+    border-bottom-color: rgba(74, 40, 64, 0.4);
+    color: #d4b8c4;
+  }
+
   .nav-buttons .nav-btn {
-    padding: 1rem 0;
+    padding: 0.95rem 0.15rem;
     width: 100%;
     text-align: center;
+    font-weight: 600;
     border-bottom: 1px solid #f0f0f0;
   }
 
-  .mobile-toggle {
-    display: flex;
+  .nav-buttons .nav-btn::after {
+    display: none;
   }
-}
 
-/* ============================
-   Responsive — Mobile
-   ============================ */
-@media (max-width: 480px) {
-  .nav-buttons {
+  .nav-buttons .nav-btn.active {
+    color: #1a1a4d;
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+
+  .nav-buttons .custom-language-selector {
+    display: none;
+  }
+
+  .nav-lang-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .nav-lang-option {
     width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid rgba(26, 26, 77, 0.12);
+    border-radius: 10px;
+    background: #fff;
+    color: #1a1a4d;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nav-lang-option.is-current {
+    background: #1a1a4d;
+    border-color: #1a1a4d;
+    color: #fff;
+  }
+
+  body.commissions-active.theme-r18 .nav-lang-list {
+    border-top-color: rgba(74, 40, 64, 0.4);
+  }
+
+  body.commissions-active.theme-r18 .nav-lang-option {
+    background: transparent;
+    border-color: rgba(212, 184, 196, 0.35);
+    color: #f0dce4;
+  }
+
+  body.commissions-active.theme-r18 .nav-lang-option.is-current {
+    background: #9b4d6a;
+    border-color: #9b4d6a;
+    color: #fff;
+  }
+
+  .mobile-toggle {
+    position: relative;
+    z-index: 10001;
+    display: flex;
   }
 }

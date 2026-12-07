@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import useLockBodyScroll from '../hooks/useLockBodyScroll';
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
@@ -8,6 +9,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+
+  useLockBodyScroll(menuOpen);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,14 +21,25 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [location.pathname]);
 
+  useEffect(() => {
+    setMenuOpen(false);
+    setLangOpen(false);
+  }, [location.pathname]);
+
   const languages = [
     { code: 'jp', label: '日本語' },
     { code: 'zh', label: '繁體中文' },
     { code: 'en', label: 'English' },
   ];
 
+  const rawLang = (i18n.resolvedLanguage || i18n.language || 'jp').toLowerCase();
+  const activeLang = rawLang.startsWith('zh')
+    ? 'zh'
+    : rawLang.startsWith('en')
+      ? 'en'
+      : 'jp';
   const currentLangLabel =
-    languages.find((l) => l.code === i18n.language)?.label || '日本語';
+    languages.find((l) => l.code === activeLang)?.label || '日本語';
 
   const changeLang = (code) => {
     i18n.changeLanguage(code);
@@ -33,6 +47,15 @@ export default function Navbar() {
   };
 
   return (
+    <>
+    {menuOpen && (
+      <button
+        type="button"
+        className="nav-backdrop"
+        aria-label={t('nav.menu')}
+        onClick={() => setMenuOpen(false)}
+      />
+    )}
     <header className={`header ${scrolled ? 'scrolled' : ''}`}>
       <div className="nav-container">
         <NavLink to="/" className="logo">
@@ -40,6 +63,7 @@ export default function Navbar() {
         </NavLink>
 
         <nav className={`nav-buttons ${menuOpen ? 'active' : ''}`}>
+          <p className="nav-drawer-title">{t('nav.menu')}</p>
           <NavLink to="/" className="nav-btn" onClick={() => setMenuOpen(false)}>
             {t('nav.home')}
           </NavLink>
@@ -71,7 +95,7 @@ export default function Navbar() {
                   <button
                     key={lang.code}
                     className={`language-option ${
-                      i18n.language === lang.code ? 'current' : ''
+                      activeLang === lang.code ? 'current' : ''
                     }`}
                     onClick={() => changeLang(lang.code)}
                   >
@@ -82,12 +106,28 @@ export default function Navbar() {
               </div>
             )}
           </div>
+
+          <div className="nav-lang-list" role="group" aria-label={currentLangLabel}>
+            {languages.map((lang) => (
+              <button
+                key={lang.code}
+                type="button"
+                className={`nav-lang-option ${
+                  activeLang === lang.code ? 'is-current' : ''
+                }`}
+                onClick={() => changeLang(lang.code)}
+              >
+                {lang.label}
+              </button>
+            ))}
+          </div>
         </nav>
 
         <button
           className={`mobile-toggle ${menuOpen ? 'active' : ''}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="menu"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? t('nav.menu') : 'menu'}
         >
           <span></span>
           <span></span>
@@ -95,5 +135,6 @@ export default function Navbar() {
         </button>
       </div>
     </header>
+    </>
   );
 }
