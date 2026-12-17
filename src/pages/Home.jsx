@@ -137,6 +137,9 @@ export default function Home() {
               <a href="https://bsky.app/profile/kareya.bsky.social" target="_blank" rel="noreferrer" aria-label="Bluesky">
                 <img src="/images/Bluesky_Logo.png" alt="" />
               </a>
+              <a href="https://www.patreon.com/cw/kareya?utm_source=campaign-search-results" target="_blank" rel="noreferrer" aria-label="Patreon">
+                <img src="/images/patreon.svg" alt="" />
+              </a>
             </div>
           </aside>
         </div>
